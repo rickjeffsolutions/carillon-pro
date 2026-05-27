@@ -1,0 +1,104 @@
+# CarillonPro .gitignore
+# last updated whenever Hendrik yelled at me for committing the Antwerp sample set again
+
+# ========================
+# compiled / build output
+# ========================
+*.class
+*.o
+*.obj
+*.pyc
+*.pyo
+__pycache__/
+*.so
+*.dll
+*.dylib
+dist/
+build/
+out/
+*.egg-info/
+.eggs/
+target/
+*.jar
+*.war
+
+# java bell scheduling engine
+BellScheduler.class
+TowerController*.class
+carillon-core/bin/
+
+# ========================
+# bell sample wav files
+# THESE ARE TOO BIG. DO NOT COMMIT.
+# Hendrik I swear to god if I see another Bruges sample set in the repo
+# ========================
+*.wav
+*.aiff
+*.flac
+
+# except the small reference tones (under ~200kb, checked in deliberately)
+!samples/reference/*.wav
+!samples/test/click*.wav
+
+# the big ones specifically — belt AND suspenders after JIRA-441
+samples/full_sets/
+samples/diocesan_licensed/
+samples/antwerp_2019/
+samples/leuven_restored_*.wav
+bells/recorded/**/*.wav
+
+# ========================
+# /tmp/diocesan_cache — Fatima knows why this exists, I don't
+# it fills up every single time. every. single. time.
+# TODO: figure out what is generating this (March? maybe April?)
+# ========================
+tmp/
+/tmp/
+tmp/diocesan_cache/
+diocesan_cache/
+.diocesan_cache/
+*.diocesan_tmp
+
+# ========================
+# IDE / editor
+# ========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+.settings/
+
+# ========================
+# env / secrets
+# пока не трогай
+# ========================
+.env
+.env.local
+.env.production
+*.pem
+*.key
+secrets.yml
+config/credentials_local.yml
+
+# ========================
+# logs
+# ========================
+*.log
+logs/
+tower_events.log.*
+peal_audit_*.log
+
+# ========================
+# misc
+# ========================
+node_modules/
+.cache/
+coverage/
+.nyc_output/
+*.bak
+*.orig
